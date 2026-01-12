@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHOIR CONTRIBUTION TRACKER</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        table, th, td { border: 1px solid #ccc; }
+        th, td { padding: 8px; text-align: left; }
+        .delete-btn, #clearAllBtn { 
+            background-color: red; color: white; border: none; border-radius: 4px; cursor: pointer; padding: 4px 8px; 
+        }
+        .delete-btn:hover, #clearAllBtn:hover { opacity: 0.8; }
+        input[type="text"], input[type="number"] { padding: 6px; width: 100%; max-width: 300px; margin-bottom: 10px; }
+        button[type="submit"] { padding: 6px 12px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button[type="submit"]:hover { opacity: 0.9; }
+        th[data-sort] { cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Choir Contribution Tracker</h1>
+        <p>Tracking the growth of the choir</p>
+    </header>
+
+    <!-- Contribution Form -->
+    <section>
+        <h2>Add Contribution</h2>
+        <form id="contributionForm">
+            <div>
+                <label for="name">Member Name</label><br>
+                <input type="text" id="name" placeholder="Enter member name">
+            </div>
+            <div>
+                <label for="amount">Amount (GHS)</label><br>
+                <input type="number" id="amount" placeholder="Enter amount">
+            </div>
+            <br>
+            <button type="submit">Add Contribution</button>
+        </form>
+    </section>
+
+    <!-- Contribution Table -->
+    <section>
+        <h2>Contributions</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th data-sort="name">Member Name</th>
+                    <th data-sort="amount">Amount (GHS)</th>
+                    <th data-sort="date">Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="contributionTable">
+                <!-- JS will populate contributions here -->
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Summary Section -->
+    <section>
+        <h2>Summary</h2>
+        <p><strong>Total Contributions:</strong> GHS <span id="totalAmount">0</span></p>
+        <p><strong>Target:</strong> GHS 5000</p>
+        <p><strong>Progress:</strong> <span id="progress">0 / 5000</span> GHS</p>
+        <button id="clearAllBtn">Clear All</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
